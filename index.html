@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMW – الفخامة في كل لحظة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --bmw-blue: #1C69D4;
+      --bmw-dark: #0A0A0A;
+      --bmw-light: #F5F5F5;
+      --bmw-silver: #C0C0C0;
+      --bmw-accent: #E0A800;
+      --bmw-mid: #1a1a2e;
+      --grad: linear-gradient(135deg, #0A0A0A 0%, #1a1a2e 60%, #1C69D4 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bmw-dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: var(--bmw-blue); border-radius: 3px; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(10,10,10,0.92) !important;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(28,105,212,0.25);
+      padding: 14px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 9999;
+      transition: all 0.3s;
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,0.98) !important;
+      border-bottom-color: rgba(28,105,212,0.5);
+    }
+    .navbar-brand img { height: 48px; filter: brightness(1.1); }
+    .nav-link {
+      color: #ccc !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      padding: 8px 16px !important;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 50%;
+      width: 0; height: 2px;
+      background: var(--bmw-blue);
+      transition: all 0.3s;
+      transform: translateX(50%);
+    }
+    .nav-link:hover { color: #fff !important; }
+    .nav-link:hover::after { width: 60%; }
+    .nav-cta {
+      background: var(--bmw-blue);
+      color: #fff !important;
+      border-radius: 6px;
+      padding: 8px 22px !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: #0d5ab8 !important; transform: translateY(-2px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: var(--grad);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28,105,212,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28,105,212,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(28,105,212,0.18) 0%, transparent 70%);
+      top: -200px; left: -200px;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(28,105,212,0.2);
+      border: 1px solid rgba(28,105,212,0.5);
+      color: #7ab3f5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+    .hero-title span { color: var(--bmw-blue); }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #aaa;
+      font-weight: 400;
+      margin-bottom: 36px;
+      max-width: 520px;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+    .hero-btns { animation: fadeUp 0.9s ease 0.3s both; }
+    .btn-primary-bmw {
+      background: var(--bmw-blue);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+    .btn-primary-bmw:hover { background: #0d5ab8; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(28,105,212,0.4); }
+    .btn-outline-bmw {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 13px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+    .btn-outline-bmw:hover { border-color: var(--bmw-blue); color: var(--bmw-blue); transform: translateY(-3px); }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 50px;
+      animation: fadeUp 0.9s ease 0.4s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--bmw-blue);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: #888; margin-top: 4px; }
+    .hero-car {
+      position: relative;
+      z-index: 2;
+      animation: carFloat 4s ease-in-out infinite;
+    }
+    .hero-car img { width: 100%; max-width: 700px; filter: drop-shadow(0 30px 60px rgba(28,105,212,0.4)); }
+    @keyframes carFloat {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+    }
+    .section-title span { color: var(--bmw-blue); }
+    .section-sub { color: #888; font-size: 1rem; font-weight: 400; }
+    .title-line {
+      width: 60px; height: 3px;
+      background: var(--bmw-blue);
+      border-radius: 2px;
+      margin: 14px auto 0;
+    }
+
+    /* ===== CARS SECTION ===== */
+    .cars-section { background: #0d0d0d; padding: 100px 0; }
+    .filter-tabs { gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 50px; }
+    .filter-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      padding: 9px 24px;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--bmw-blue);
+      border-color: var(--bmw-blue);
+      color: #fff;
+    }
+
+    .car-card {
+      background: linear-gradient(145deg, #141414, #1a1a1a);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.3s, box-shadow 0.4s;
+      cursor: pointer;
+      height: 100%;
+    }
+    .car-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(28,105,212,0.5);
+      box-shadow: 0 20px 50px rgba(28,105,212,0.2);
+    }
+    .car-img-wrap {
+      background: linear-gradient(135deg, #111 0%, #1a2540 100%);
+      padding: 30px 20px 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .car-img-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 80%; height: 30px;
+      background: radial-gradient(ellipse, rgba(28,105,212,0.3) 0%, transparent 70%);
+    }
+    .car-img-wrap img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+      transition: transform 0.4s;
+    }
+    .car-card:hover .car-img-wrap img { transform: scale(1.05); }
+    .car-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--bmw-blue);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .car-body { padding: 22px; }
+    .car-category { color: #666; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .car-name {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 4px 0 10px;
+    }
+    .car-specs { display: flex; gap: 16px; margin-bottom: 18px; }
+    .spec {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: #888;
+    }
+    .spec i { color: var(--bmw-blue); font-size: 0.9rem; }
+    .car-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 16px;
+    }
+    .price-label { font-size: 0.78rem; color: #666; }
+    .price-value {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--bmw-blue);
+    }
+    .btn-car {
+      background: transparent;
+      border: 1px solid rgba(28,105,212,0.4);
+      color: var(--bmw-blue);
+      padding: 7px 18px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.3s;
+    }
+    .btn-car:hover { background: var(--bmw-blue); color: #fff; }
+
+    /* ===== BIKES SECTION ===== */
+    .bikes-section { background: #080808; padding: 100px 0; }
+    .bike-card {
+      background: linear-gradient(145deg, #0f0f0f, #181818);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.3s, box-shadow 0.4s;
+      height: 100%;
+    }
+    .bike-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(224,168,0,0.4);
+      box-shadow: 0 20px 50px rgba(224,168,0,0.1);
+    }
+    .bike-img-wrap {
+      background: linear-gradient(135deg, #111 0%, #1e1800 100%);
+      padding: 30px 20px 10px;
+      text-align: center;
+      position: relative;
+    }
+    .bike-img-wrap::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 80%; height: 30px;
+      background: radial-gradient(ellipse, rgba(224,168,0,0.2) 0%, transparent 70%);
+    }
+    .bike-img-wrap img {
+      width: 100%; max-height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+      transition: transform 0.4s;
+    }
+    .bike-card:hover .bike-img-wrap img { transform: scale(1.05); }
+    .bike-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--bmw-accent);
+      color: #000;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+    }
+    .bike-body { padding: 22px; }
+    .bike-category { color: #666; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; }
+    .bike-name { font-family: 'Tajawal',sans-serif; font-size: 1.35rem; font-weight: 800; margin: 4px 0 10px; }
+    .bike-specs { display: flex; gap: 16px; margin-bottom: 18px; }
+    .spec-gold i { color: var(--bmw-accent); }
+    .bike-price {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 16px;
+    }
+    .price-gold { color: var(--bmw-accent) !important; }
+    .btn-bike {
+      background: transparent;
+      border: 1px solid rgba(224,168,0,0.4);
+      color: var(--bmw-accent);
+      padding: 7px 18px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: 700;
+      font-family: 'Cairo',sans-serif;
+      transition: all 0.3s;
+    }
+    .btn-bike:hover { background: var(--bmw-accent); color: #000; }
+
+    /* ===== FEATURES ===== */
+    .features-section { background: var(--bmw-dark); padding: 100px 0; }
+    .feature-card {
+      background: linear-gradient(145deg, #101010, #181828);
+      border: 1px solid rgba(28,105,212,0.12);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.4s;
+      height: 100%;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(28,105,212,0.4);
+      box-shadow: 0 15px 40px rgba(28,105,212,0.15);
+    }
+    .feature-icon {
+      width: 70px; height: 70px;
+      background: rgba(28,105,212,0.12);
+      border: 1px solid rgba(28,105,212,0.25);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem; color: var(--bmw-blue);
+      transition: all 0.3s;
+    }
+    .feature-card:hover .feature-icon {
+      background: var(--bmw-blue);
+      color: #fff;
+    }
+    .feature-title { font-family: 'Tajawal',sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
+    .feature-desc { color: #888; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ===== SHOWCASE ===== */
+    .showcase-section {
+      background: linear-gradient(135deg, #0a0a18 0%, #0d1a3a 100%);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .showcase-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(28,105,212,0.1) 0%, transparent 60%);
+    }
+    .showcase-img {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .showcase-img img { width: 100%; border-radius: 20px; filter: drop-shadow(0 20px 40px rgba(28,105,212,0.3)); }
+    .showcase-text { position: relative; z-index: 2; }
+    .showcase-list { list-style: none; padding: 0; margin: 24px 0; }
+    .showcase-list li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem; color: #ccc;
+    }
+    .showcase-list li i { color: var(--bmw-blue); font-size: 1rem; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section { background: #0d0d0d; padding: 100px 0; }
+    .testimonial-card {
+      background: linear-gradient(145deg, #111, #161616);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 30px;
+      height: 100%;
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(28,105,212,0.3); transform: translateY(-5px); }
+    .stars { color: var(--bmw-accent); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testimonial-text { color: #bbb; font-size: 0.95rem; line-height: 1.8; margin-bottom: 20px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bmw-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem;
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-sub { font-size: 0.78rem; color: #666; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: linear-gradient(135deg, #0A0A0A 0%, #0d1a3a 50%, #1C69D4 100%);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .cta-title { font-family: 'Tajawal',sans-serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 900; position: relative; }
+    .cta-sub { color: #aaa; font-size: 1.1rem; max-width: 500px; margin: 16px auto 36px; position: relative; }
+
+    /* ===== CONTACT ===== */
+    .contact-section { background: #080808; padding: 100px 0; }
+    .contact-form-wrap {
+      background: linear-gradient(145deg, #101010, #141414);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 40px;
+    }
+    .form-control, .form-select {
+      background: rgba(255,255,255,0.04) !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      color: #fff !important;
+      border-radius: 10px !important;
+      padding: 12px 16px !important;
+      font-family: 'Cairo',sans-serif !important;
+      font-size: 0.95rem !important;
+      transition: border-color 0.3s !important;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--bmw-blue) !important;
+      box-shadow: 0 0 0 3px rgba(28,105,212,0.15) !important;
+      background: rgba(255,255,255,0.06) !important;
+    }
+    .form-control::placeholder { color: #555 !important; }
+    .form-label { color: #aaa; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .form-select option { background: #1a1a1a; }
+    .contact-info-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(28,105,212,0.12);
+      border: 1px solid rgba(28,105,212,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--bmw-blue);
+    }
+    .contact-label { font-size: 0.78rem; color: #666; }
+    .contact-value { font-weight: 600; font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 60px 0 30px;
+    }
+    footer { background: var(--text-main); color: rgb(255, 255, 255); padding: 60px 5%; text-align: center; margin-top: 100px; }
+    .contact-info { color: var(--secondary); font-size: 1.2rem; text-decoration: none; font-weight: bold; }
+    .footer-logo img { height: 42px; margin-bottom: 16px; }
+    .footer-desc { color: #666; font-size: 0.88rem; line-height: 1.8; max-width: 280px; }
+    .footer-heading { font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 18px; letter-spacing: 0.5px; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: #666; text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--bmw-blue); }
+    .social-links { display: flex; gap: 10px; margin-top: 16px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: #aaa; font-size: 0.95rem;
+      transition: all 0.3s; text-decoration: none;
+    }
+    .social-btn:hover { background: var(--bmw-blue); border-color: var(--bmw-blue); color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; margin-top: 40px; }
+    .footer-copy { color: #444; font-size: 0.82rem; }
+
+    /* ===== SCROLL TO TOP ===== */
+    #scrollTop {
+      position: fixed; bottom: 30px; left: 30px;
+      width: 46px; height: 46px;
+      background: var(--bmw-blue); color: #fff;
+      border: none; border-radius: 12px;
+      font-size: 1.1rem; cursor: pointer;
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.3s; z-index: 9998;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #scrollTop.visible { opacity: 1; transform: translateY(0); }
+    #scrollTop:hover { background: #0d5ab8; transform: translateY(-3px); }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ===== NAVBAR TOGGLE ===== */
+    .navbar-toggler { border-color: rgba(255,255,255,0.2) !important; }
+    .navbar-toggler-icon { filter: invert(1); }
+    @media(max-width:991px) {
+      .navbar-collapse {
+        background: rgba(10,10,10,0.97);
+        padding: 20px; border-radius: 12px; margin-top: 10px;
+        border: 1px solid rgba(255,255,255,0.07);
+      }
+      .hero-stats { gap: 24px; }
+      .hero-car { margin-top: 40px; }
+    }
+
+    /* ===== LOADING ===== */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--bmw-dark);
+      z-index: 99999;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo img { height: 56px; animation: logoBreath 1.5s ease-in-out infinite; }
+    @keyframes logoBreath { 0%,100%{opacity:0.6;transform:scale(0.95)} 50%{opacity:1;transform:scale(1.05)} }
+    .loader-bar {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px; overflow: hidden;
+    }
+    .loader-fill {
+      height: 100%; width: 0%;
+      background: var(--bmw-blue);
+      border-radius: 2px;
+      animation: loadFill 1.8s ease forwards;
+    }
+    @keyframes loadFill { 0%{width:0%} 100%{width:100%} }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <img src="https://brandlogos.net/wp-content/uploads/2014/11/bmw_m_series-logo_brandlogos.net_uuuzr.png" alt="BMW"/>
+  </div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <p style="color:#555;font-size:0.82rem;letter-spacing:2px;">LOADING...</p>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" aria-label="Scroll to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="https://cdn.worldvectorlogo.com/logos/bmw-logo.svg" alt="BMW"/>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 pe-4">
+        <li class="nav-item"><a class="nav-link" href="#cars">السيارات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bikes">الدراجات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">مميزاتنا</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">آراء العملاء</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#contact" class="btn nav-cta">احجز تجربة قيادة</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="hero-badge">✦ الفخامة الألمانية منذ 1916</div>
+          <h1 class="hero-title">
+            تجربة القيادة<br/>
+            <span>الأرقى</span> في العالم
+          </h1>
+          <p class="hero-subtitle">
+            اكتشف عالماً من الأداء والأناقة والابتكار مع BMW — حيث تتحول كل رحلة إلى تجربة استثنائية لا تُنسى.
+          </p>
+          <div class="hero-btns d-flex flex-wrap gap-3">
+            <a href="#cars" class="btn btn-primary-bmw">استكشف السيارات <i class="bi bi-arrow-left ms-2"></i></a>
+            <a href="#bikes" class="btn btn-outline-bmw">الدراجات النارية</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">106+</div>
+              <div class="stat-label">سنة خبرة</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">+500</div>
+              <div class="stat-label">موديل متاح</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">50K+</div>
+              <div class="stat-label">عميل راضٍ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <div class="hero-car">
+          <img src="https://www.halliwelljones.co.uk/uploads/page-images/bmw-new-m4-coupe-cosysec.png"
+               alt="BMW Series 3"
+               style="border-radius:20px;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARS SECTION -->
+<section class="cars-section" id="cars">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">سيارات <span>BMW</span></h2>
+      <p class="section-sub mt-2">كل موديل رواية من الأداء والتصميم</p>
+      <div class="title-line mx-auto"></div>
+    </div>
+
+    <div class="d-flex filter-tabs mb-5 reveal">
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="sedan">سيدان</button>
+      <button class="filter-btn" data-filter="suv">SUV</button>
+      <button class="filter-btn" data-filter="coupe">كوبيه</button>
+      <button class="filter-btn" data-filter="electric">كهربائية</button>
+    </div>
+
+    <div class="row g-4" id="carsGrid">
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="sedan">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge">جديد 2025</span>
+            <img src="https://images.carsguide.com.au/image/upload/e_trim:10,f_auto,c_scale,t_cg_base,w_678/v1/editorial/bmw-3-series-my20-index-1.png" alt="BMW 3 Series"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">SEDAN · سيدان</div>
+            <div class="car-name">BMW الفئة الثالثة</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-lightning-charge"></i> 255 حصان</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 5.8 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">1,250,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW الفئة الثالثة','سيدان فاخرة بمحرك 2.0 توربو وأداء استثنائي على الطريق.','1,250,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="suv">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge">الأكثر مبيعاً</span>
+            <img src="https://di-uploads-pod23.dealerinspire.com/bmwofowingsmills/uploads/2023/06/TRANSPARENT_cc_2024BMS220013_01_1280_475-1-1024x768.png" alt="BMW X5"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">SUV · دفع رباعي</div>
+            <div class="car-name">BMW X5</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-lightning-charge"></i> 340 حصان</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 5.5 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">2,100,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW X5','دفع رباعي فاخر بأداء قوي ومساحة داخلية فسيحة.','2,100,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="coupe">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge">M Performance</span>
+            <img src="https://images.netdirector.co.uk/gforces-auto/image/upload/w_605,h_403,q_auto,c_fill,f_auto,fl_lossy/auto-client/cd27b0689164097e602816b0b311267d/420i.png" alt="BMW 4 Series"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">COUPE · كوبيه</div>
+            <div class="car-name">BMW الفئة الرابعة</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-lightning-charge"></i> 374 حصان</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 4.7 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">1,650,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW الفئة الرابعة','كوبيه رياضي بتصميم جريء وأداء M يرفع مستوى الإثارة.','1,650,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="electric">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge" style="background:#00c96e;color:#000;">كهربائية</span>
+            <img src="https://www.greenncap.com/wp-content/uploads/bmw-i4-2024-0160.png" alt="BMW i4"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">ELECTRIC · كهربائية</div>
+            <div class="car-name">BMW i4</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-battery-charging"></i> 590 كم مدى</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 3.9 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">1,900,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW i4','سيارة كهربائية بالكامل تجمع بين الأداء العالي والاستدامة البيئية.','1,900,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="suv">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge">2025</span>
+            <img src="https://di-uploads-pod10.dealerinspire.com/billjacobsbmw/uploads/2020/11/2020-BMW-X3-M-BillJacobs.png" alt="BMW X3"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">SUV · متوسط</div>
+            <div class="car-name">BMW X3</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-lightning-charge"></i> 248 حصان</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 6.0 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">1,500,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW X3','دفع رباعي متوسط الحجم بمرونة فائقة ومواصفات عالية.','1,500,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 car-item" data-cat="sedan">
+        <div class="car-card reveal">
+          <div class="car-img-wrap">
+            <span class="car-badge">Luxury</span>
+            <img src="https://dhihk6wcjzylk.cloudfront.net/carprices/media/catalog/6895e79703d80BMW_7Series_Front.webp" alt="BMW 7 Series"/>
+          </div>
+          <div class="car-body">
+            <div class="car-category">LUXURY · فاخرة</div>
+            <div class="car-name">BMW الفئة السابعة</div>
+            <div class="car-specs">
+              <div class="spec"><i class="bi bi-lightning-charge"></i> 523 حصان</div>
+              <div class="spec"><i class="bi bi-speedometer2"></i> 0-100 في 4.1 ث</div>
+            </div>
+            <div class="car-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value">4,200,000 ج.م</div>
+              </div>
+              <button class="btn-car" onclick="openModal('BMW الفئة السابعة','سيارة الفئة العليا تجسد قمة الفخامة والتكنولوجيا المتطورة.','4,200,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BIKES SECTION -->
+<section class="bikes-section" id="bikes">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">دراجات BMW <span style="color:var(--bmw-accent)">Motorrad</span></h2>
+      <p class="section-sub mt-2">حرية السرعة على جناح من الفولاذ</p>
+      <div class="title-line mx-auto" style="background:var(--bmw-accent);"></div>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bike-card reveal">
+          <div class="bike-img-wrap">
+            <span class="bike-badge">S1000RR</span>
+            <img src="https://cache2.pakwheels.com/system/bike_model_pictures/3510/original/1.png?1753963150" alt="BMW S1000RR"/>
+          </div>
+          <div class="bike-body">
+            <div class="bike-category">SUPERBIKE · فائقة السرعة</div>
+            <div class="bike-name">BMW S1000RR</div>
+            <div class="bike-specs">
+              <div class="spec spec-gold"><i class="bi bi-lightning-charge"></i> 210 حصان</div>
+              <div class="spec spec-gold"><i class="bi bi-speedometer2"></i> 299 كم/س</div>
+            </div>
+            <div class="bike-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value price-gold">580,000 ج.م</div>
+              </div>
+              <button class="btn-bike" onclick="openModal('BMW S1000RR','دراجة السوبربايك الأسرع من BMW تجمع بين القوة الفائقة والتقنية المتطورة.','580,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bike-card reveal">
+          <div class="bike-img-wrap">
+            <span class="bike-badge">الأكثر مبيعاً</span>
+            <img src="https://cka-dash.s3.amazonaws.com/001-0120-CWO1200/model1.png" alt="BMW R1250GS"/>
+          </div>
+          <div class="bike-body">
+            <div class="bike-category">ADVENTURE · مغامرات</div>
+            <div class="bike-name">BMW R 1250 GS</div>
+            <div class="bike-specs">
+              <div class="spec spec-gold"><i class="bi bi-lightning-charge"></i> 136 حصان</div>
+              <div class="spec spec-gold"><i class="bi bi-map"></i> رحلات طويلة</div>
+            </div>
+            <div class="bike-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value price-gold">420,000 ج.م</div>
+              </div>
+              <button class="btn-bike" onclick="openModal('BMW R 1250 GS','ملكة دراجات المغامرة — مصممة لكل الطرق في كل الظروف.','420,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bike-card reveal">
+          <div class="bike-img-wrap">
+            <span class="bike-badge">Roadster</span>
+            <img src="https://rent-a-boxer.com/uploads/Moto-descriptions/_x870/4411/F-900-R_blue_left.webp" alt="BMW F900R"/>
+          </div>
+          <div class="bike-body">
+            <div class="bike-category">ROADSTER · طريق مفتوح</div>
+            <div class="bike-name">BMW F 900 R</div>
+            <div class="bike-specs">
+              <div class="spec spec-gold"><i class="bi bi-lightning-charge"></i> 105 حصان</div>
+              <div class="spec spec-gold"><i class="bi bi-speedometer2"></i> 217 كم/س</div>
+            </div>
+            <div class="bike-price">
+              <div>
+                <div class="price-label">تبدأ من</div>
+                <div class="price-value price-gold">250,000 ج.م</div>
+              </div>
+              <button class="btn-bike" onclick="openModal('BMW F 900 R','دراجة رودستر متعددة الاستخدامات مثالية للطرق الحضرية والسريعة.','250,000 ج.م')">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">لماذا تختار <span>BMW</span>؟</h2>
+      <p class="section-sub mt-2">مزايا لا تجدها في أي مكان آخر</p>
+      <div class="title-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <div class="feature-title">ضمان شامل 5 سنوات</div>
+          <div class="feature-desc">حماية كاملة لسيارتك لمدة 5 سنوات أو 100,000 كيلومتر أيهما أقرب</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="bi bi-tools"></i></div>
+          <div class="feature-title">صيانة معتمدة</div>
+          <div class="feature-desc">مراكز خدمة معتمدة بقطع غيار أصلية وفنيين مدربين على أعلى مستوى</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="bi bi-credit-card"></i></div>
+          <div class="feature-title">تمويل ميسر</div>
+          <div class="feature-desc">خطط تمويل مرنة بأقساط تناسب ميزانيتك دون دفعة مقدم</div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="bi bi-headset"></i></div>
+          <div class="feature-title">دعم 24/7</div>
+          <div class="feature-desc">فريق خدمة العملاء متاح على مدار الساعة لمساعدتك في أي وقت</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal-left">
+        <div class="showcase-img">
+          <img src="https://larte-design.com/storage/app/media/kits/bmw/x5-lci/renders/tanzanite-blue/bmw-x5-g-05-lci-2023-carbon-front-side-tansanit-blue.webp" alt="BMW X5" style="width:100%;border-radius:20px;"/>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-right">
+        <div class="showcase-text">
+          <div class="hero-badge mb-3">BMW xDrive Technology</div>
+          <h2 class="section-title mb-3">تقنية <span>xDrive</span><br/>الدفع الرباعي الذكي</h2>
+          <p style="color:#888;line-height:1.8;">تقنية BMW xDrive توزّع القوة بين المحاور بذكاء فائق في أجزاء من الثانية، لضمان أقصى قدر من الثبات والسيطرة في كل الظروف.</p>
+          <ul class="showcase-list">
+            <li><i class="bi bi-check-circle-fill"></i> توزيع تلقائي للعزم بين المحاور</li>
+            <li><i class="bi bi-check-circle-fill"></i> ثبات مثالي على الطرق الزلقة</li>
+            <li><i class="bi bi-check-circle-fill"></i> أداء رياضي في كل الأحوال الجوية</li>
+            <li><i class="bi bi-check-circle-fill"></i> توفير في استهلاك الوقود</li>
+          </ul>
+          <a href="#cars" class="btn btn-primary-bmw mt-3">اكتشف سيارات xDrive</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">ماذا يقول <span>عملاؤنا</span>؟</h2>
+      <p class="section-sub mt-2">تجارب حقيقية من عشاق BMW</p>
+      <div class="title-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">"اشتريت BMW X5 منذ سنتين وهي أفضل قرار اتخذته. الأداء والراحة والتقنية — كل شيء فوق التوقعات."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">أ</div>
+            <div>
+              <div class="author-name">أحمد مصطفى</div>
+              <div class="author-sub">القاهرة — مالك BMW X5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">"دراجة BMW R1250GS غيّرت مفهوم المغامرة بالنسبالي. المحرك قوي، التوازن رائع، وخدمة ما بعد البيع ممتازة."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">م</div>
+            <div>
+              <div class="author-name">محمد علي</div>
+              <div class="author-sub">الإسكندرية — مالك R1250GS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-text">"الفئة السابعة تجربة فريدة من نوعها — الفخامة والتكنولوجيا في مكان واحد. مشكورين على التعامل الراقي والسرعة في التسليم."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar">س</div>
+            <div>
+              <div class="author-name">سامي عبدالرحمن</div>
+              <div class="author-sub">الجيزة — مالك الفئة السابعة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container position-relative" style="z-index:2;">
+    <h2 class="cta-title">جاهز لتجربة <span style="color:#7ab3f5;">BMW</span>؟</h2>
+    <p class="cta-sub">احجز تجربة قيادة مجانية اليوم واشعر بالفرق بنفسك.</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="#contact" class="btn btn-primary-bmw" style="font-size:1.05rem;padding:15px 40px;">احجز تجربة قيادة مجانية</a>
+      <a href="tel:+201000000000" class="btn btn-outline-bmw" style="font-size:1.05rem;padding:15px 40px;"><i class="bi bi-telephone me-2"></i>اتصل الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <h2 class="section-title">تواصل <span>معنا</span></h2>
+      <p class="section-sub mt-2">نحن هنا لمساعدتك في اختيار سيارتك المثالية</p>
+      <div class="title-line mx-auto"></div>
+    </div>
+    <div class="row g-5">
+      <div class="col-lg-7 reveal-left">
+        <div class="contact-form-wrap">
+          <h4 style="font-family:'Tajawal',sans-serif;font-weight:800;margin-bottom:28px;">احجز موعدك الآن</h4>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">الاسم الكامل</label>
+              <input type="text" class="form-control" placeholder="محمد أحمد"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">رقم الهاتف</label>
+              <input type="tel" class="form-control" placeholder="01XXXXXXXXX"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control" placeholder="email@example.com"/>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">المدينة</label>
+              <select class="form-select">
+                <option>القاهرة</option>
+                <option>الإسكندرية</option>
+                <option>الجيزة</option>
+                <option>المنصورة</option>
+                <option>أسيوط</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">اهتمامك</label>
+              <select class="form-select">
+                <option>سيارة BMW</option>
+                <option>دراجة BMW Motorrad</option>
+                <option>خدمة صيانة</option>
+                <option>تمويل وأقساط</option>
+                <option>استفسار عام</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">رسالتك</label>
+              <textarea class="form-control" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary-bmw w-100" style="padding:14px;" onclick="sendForm()">
+                <i class="bi bi-send ms-2"></i> إرسال الطلب
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 reveal-right">
+        <div style="padding: 10px 0;">
+          <h4 style="font-family:'Tajawal',sans-serif;font-weight:800;margin-bottom:28px;">معلومات التواصل</h4>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <div class="contact-label">العنوان</div>
+              <div class="contact-value">شارع التحرير، الدقي، الجيزة</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <div class="contact-label">هاتف</div>
+              <div class="contact-value">01000000000</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <div class="contact-label">بريد إلكتروني</div>
+              <div class="contact-value">info@bmw-egypt.com</div>
+            </div>
+          </div>
+          <div class="contact-info-item" style="border:none;">
+            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <div class="contact-label">مواعيد العمل</div>
+              <div class="contact-value">السبت – الخميس: 9ص – 8م</div>
+            </div>
+          </div>
+
+          <div style="margin-top:30px;">
+            <div class="footer-heading">تابعنا على</div>
+            <div class="social-links">
+              <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-logo">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-vYXpwtwV52rUHyH0nNRLNhksDABgORBOMQ&s" alt="BMW"/>
+        </div>
+        <p class="footer-desc">نحن الوكيل المعتمد لـ BMW في مصر، نقدم أفضل تجربة شراء وخدمة لعملائنا منذ أكثر من 20 عاماً.</p>
+        <div class="social-links mt-3">
+          <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-2 offset-lg-1">
+        <div class="footer-heading">السيارات</div>
+        <ul class="footer-links">
+          <li><a href="#">الفئة الثالثة</a></li>
+          <li><a href="#">الفئة الرابعة</a></li>
+          <li><a href="#">الفئة السابعة</a></li>
+          <li><a href="#">BMW X3</a></li>
+          <li><a href="#">BMW X5</a></li>
+          <li><a href="#">BMW i4</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-heading">الدراجات</div>
+        <ul class="footer-links">
+          <li><a href="#">S1000RR</a></li>
+          <li><a href="#">R1250GS</a></li>
+          <li><a href="#">F900R</a></li>
+          <li><a href="#">M1000R</a></li>
+          <li><a href="#">G310GS</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <div class="footer-heading">خدماتنا</div>
+        <ul class="footer-links">
+          <li><a href="#">مركز الصيانة</a></li>
+          <li><a href="#">قطع الغيار</a></li>
+          <li><a href="#">التمويل والأقساط</a></li>
+          <li><a href="#">تجربة القيادة</a></li>
+          <li><a href="#">عروض وخصومات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div>المطور: <a class="contact-info" href="https://github.com/RamdanAhmed2005">رمضان أحمد</a></div>
+    <div>للتواصل: <a href="tel:+201107754314" class="contact-info">01107754314</a></div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <p class="footer-copy mb-0">© 2025 BMW Egypt — جميع الحقوق محفوظة</p>
+      <div class="d-flex gap-3">
+        <a href="#" style="color:#444;font-size:0.82rem;text-decoration:none;">سياسة الخصوصية</a>
+        <a href="#" style="color:#444;font-size:0.82rem;text-decoration:none;">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="carModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background:#141414;border:1px solid rgba(28,105,212,0.3);border-radius:16px;color:#fff;">
+      <div class="modal-header" style="border-bottom:1px solid rgba(255,255,255,0.08);">
+        <h5 class="modal-title" id="modalTitle" style="font-family:'Tajawal',sans-serif;font-weight:800;"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc" style="color:#aaa;line-height:1.8;"></p>
+        <div style="background:rgba(28,105,212,0.1);border:1px solid rgba(28,105,212,0.2);border-radius:10px;padding:16px;margin-top:16px;">
+          <div style="color:#666;font-size:0.82rem;">السعر</div>
+          <div id="modalPrice" style="font-family:'Tajawal',sans-serif;font-size:1.5rem;font-weight:900;color:var(--bmw-blue);"></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="border-top:1px solid rgba(255,255,255,0.08);">
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">إغلاق</button>
+        <a href="#contact" class="btn btn-primary-bmw btn-sm" data-bs-dismiss="modal">احجز تجربة قيادة</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:11000">
+  <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle-fill me-2"></i> تم إرسال طلبك بنجاح! سنتواصل معك قريباً.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // LOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1900);
+  });
+
+  // NAVBAR SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // SCROLL TO TOP
+  document.getElementById('scrollTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // REVEAL ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // FILTER CARS
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.car-item').forEach(item => {
+        const show = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // MODAL
+  function openModal(title, desc, price) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    document.getElementById('modalPrice').textContent = price;
+    new bootstrap.Modal(document.getElementById('carModal')).show();
+  }
+
+  // FORM SUBMIT
+  function sendForm() {
+    const toast = new bootstrap.Toast(document.getElementById('successToast'));
+    toast.show();
+  }
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
